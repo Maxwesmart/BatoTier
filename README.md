@@ -186,7 +186,7 @@ batocera-services restart easytier
 1. **多源实时拉取**：`change_node.sh` 每次运行都从 GitHub 社区节点表、qt-easy-tier 的 `publicservers.json`、Gitee `uri.txt` 等多个地址实时抓取，上游更新了自动拿到，**不用改脚本**。
 2. **GitHub 仓库清单**：安装时优先拉 `https://raw.githubusercontent.com/Maxwesmart/BatoTier/main/uri.txt`（随发布包一起的 `uri.txt`），取不到自动回退 Gitee。
 3. **Gitee 人工清单**：日常维护仍在 `https://gitee.com/lhw9527/easytiernode/raw/master/uri.txt`，只有 3 行，需要换节点时改这 3 行即可，所有机子跑一次 `editnode.sh` 就统一。
-4. **保底锚点**：`tcp://225284.xyz:11010` 豁免延迟阈值，只要还通就绝不换掉，保证多台机子永远有共同会合点。
+4. **保底锚点**：`tcp://225284.xyz:11010` 豁免延迟阈值，只要还通就绝不换掉，保证多台机子永远有共同会合点；EasyTier 官方原生公共节点tcp://public.easytier.top:11010。
 
 自定义源：在 `/userdata/system/easytier/node_urls.txt` 里一行写一个 URL，`change_node.sh` 会自动追加。
 
@@ -228,7 +228,7 @@ A：首先明确easytier组网的必要条件有四个：网络名、密码，�
 
 二、也可以执行Ports下强制修改虚拟局域网节点（慎点），会把节点修改为https://gitee.com/lhw9527/easytiernode/raw/master/uri.txt里的一样，这里的节点看作者更新是否有效。只要各个联网的机子都执行过这个，就能保证各台机子的节点设置一点是一致的。
 
-三、自建有效节点或者自行去网上找有效的公共节点，比如可以去https://ruixuan.online/uptime/easytier此页面复制有效的节点，人工编辑进/userdata/system/services/easytier/easytier.toml文件里，然后重启batocera即可。
+三、自建有效节点或者自行去网上找有效的公共节点，比如可以去https://ruixuan.online/uptime/easytier此页面复制有效的节点，人工编辑进/userdata/system/services/easytier/easytier.toml文件里，然后重启batocera即可。；EasyTier 官方原生公共节点tcp://public.easytier.top:11010。
 
 **Q：两个工具的倒计时怎么取消？**
 
